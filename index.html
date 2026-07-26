@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>For You ✨</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #080812;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.phase {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+
+/* LOCK */
+
+#lock {
+    background: linear-gradient(135deg, #ffdce9, #f8b8d0);
+    color: #d6336c;
+}
+
+.lock {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+#lock h1 {
+    font-size: 32px;
+}
+
+input {
+    width: 230px;
+    padding: 15px;
+    border: 2px solid #e75480;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 20px;
+    outline: none;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 13px 30px;
+    margin: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.unlock {
+    background: #e75480;
+    color: white;
+}
+
+
+/* QUESTION */
+
+#question {
+    background: radial-gradient(circle, #292040, #080812);
+}
+
+.question {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.yes {
+    background: #ff80ab;
+    color: white;
+}
+
+.no {
+    background: white;
+    color: #444;
+}
+
+
+/* NEON */
+
+#neon {
+    background: #050509;
+}
+
+.neonText {
+    font-size: 42px;
+    color: white;
+
+    text-shadow:
+        0 0 5px white,
+        0 0 15px #ff4fd8,
+        0 0 30px #ff4fd8,
+        0 0 60px #8b5cff;
+
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+
+}
+
+.neonButton {
+    background: transparent;
+    color: white;
+    border: 2px solid #ff4fd8;
+    box-shadow: 0 0 15px #ff4fd8;
+}
+
+
+/* PORTFOLIO */
+
+#portfolio {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #30204f,
+            transparent 40%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            #54233f,
+            transparent 40%
+        ),
+
+        #09090f;
+}
+
+.card {
+
+    max-width: 850px;
+    width: 95%;
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+        0 0 40px rgba(255,100,200,0.15);
+}
+
+.card h1 {
+    color: #ffb6d9;
+}
+
+.card p {
+
+    color: #ddd;
+
+    line-height: 1.8;
+
+    font-size: 18px;
+}
+
+
+/* PHOTO GALLERY */
+
+.gallery {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    margin: 30px 0;
+}
+
+.gallery img {
+
+    width: 180px;
+
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+
+    border: 2px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 0 20px rgba(255,120,200,0.15);
+}
+
+
+/* MUSIC */
+
+.songs {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.song {
+
+    display: block;
+
+    width: 90%;
+
+    max-width: 500px;
+
+    padding: 16px 22px;
+
+    border-radius: 30px;
+
+    background: rgba(255,128,171,0.15);
+
+    border: 1px solid rgba(255,128,171,0.4);
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.song:hover {
+
+    background: #ff80ab;
+
+    transform: translateY(-3px);
+}
+
+.small {
+
+    color: #aaa;
+
+    margin-top: 30px;
+
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- PHASE 1 : LOCK -->
+<!-- ========================= -->
+
+<section id="lock" class="phase active">
+
+    <div class="lock">🔐</div>
+
+    <h1>Enter the secret code</h1>
+
+    <input
+        type="password"
+        id="code"
+        placeholder="••••"
+        maxlength="4"
+    >
+
+    <br>
+
+    <button
+        class="unlock"
+        onclick="unlock()"
+    >
+        Unlock 💗
+    </button>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PHASE 2 : QUESTION -->
+<!-- ========================= -->
+
+<section id="question" class="phase">
+
+    <div class="question">
+
+        Hiiii, do you want to talk? 🥺💗
+
+    </div>
+
+
+    <div>
+
+        <button
+            class="yes"
+            onclick="showNeon()"
+        >
+            Yes 💗
+        </button>
+
+
+        <button
+            class="no"
+            onclick="leave()"
+        >
+            No
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PHASE 3 : NEON -->
+<!-- ========================= -->
+
+<section id="neon" class="phase">
+
+    <div class="neonText">
+
+        Click to see<br>
+
+        a neon distraction ✨
+
+    </div>
+
+
+    <button
+        class="neonButton"
+        onclick="showPortfolio()"
+    >
+
+        Click here ✨
+
+    </button>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- PHASE 4 : PORTFOLIO -->
+<!-- ========================= -->
+
+<section id="portfolio" class="phase">
+
+    <div class="card">
+
+
+        <h1>
+            Little things about me ✨
+        </h1>
+
+
+        <p>
+
+            A little collection of things I love,
+            things I create, and moments I want to remember.
+
+        </p>
+
+
+
+        <!-- ================= -->
+        <!-- YOUR PHOTOS -->
+        <!-- ================= -->
+
+        <div class="gallery">
+
+            <img src="photo1.jpg">
+
+            <img src="photo2.jpg">
+
+            <img src="photo3.jpg">
+
+        </div>
+
+
+
+        <!-- ================= -->
+        <!-- SONGS -->
+        <!-- ================= -->
+
+        <h2>
+
+            Let's listen to some songs 🎧
+
+        </h2>
+
+
+        <p>
+
+            Maybe these songs will say
+            what words can't.
+
+        </p>
+
+
+        <div class="songs">
+
+
+            <a
+                class="song"
+                href="https://youtu.be/XOuc-oVSOnw?si=IdwWVma0gcTgQzAy"
+                target="_blank"
+            >
+
+                🎵 মাঝে মাঝে তব
+
+            </a>
+
+
+
+            <a
+                class="song"
+                href="https://youtu.be/fnWLcyXTISc?si=oulhDBe9tVKJh7Gf"
+                target="_blank"
+            >
+
+                🎵 চল দোতং পাহাড়
+
+            </a>
+
+
+
+            <a
+                class="song"
+                href="https://youtu.be/vA86QFrXoho?si=AeUzD_n5CImGHox5"
+                target="_blank"
+            >
+
+                🎵 ALAG AASMAAN
+
+            </a>
+
+
+        </div>
+
+
+        <div class="small">
+
+            Made with a little bit of love & lots of thoughts. ♡
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+
+/* ========================= */
+/* SECRET CODE */
+/* ========================= */
+
+function unlock() {
+
+    let code =
+        document.getElementById("code").value;
+
+
+    if (code === "1437") {
+
+        document
+        .getElementById("lock")
+        .classList
+        .remove("active");
+
+
+        document
+        .getElementById("question")
+        .classList
+        .add("active");
+
+    }
+
+    else {
+
+        alert("Wrong code 🥺");
+
+    }
+
+}
+
+
+
+/* ========================= */
+/* YES */
+/* ========================= */
+
+function showNeon() {
+
+    document
+    .getElementById("question")
+    .classList
+    .remove("active");
+
+
+    document
+    .getElementById("neon")
+    .classList
+    .add("active");
+
+}
+
+
+
+/* ========================= */
+/* NEON → PORTFOLIO */
+/* ========================= */
+
+function showPortfolio() {
+
+    document
+    .getElementById("neon")
+    .classList
+    .remove("active");
+
+
+    document
+    .getElementById("portfolio")
+    .classList
+    .add("active");
+
+}
+
+
+
+/* ========================= */
+/* NO */
+/* ========================= */
+
+function leave() {
+
+    document.body.innerHTML = `
+
+        <div style="
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#080812;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+        ">
+
+            <h1>
+                Okay, bye. 👋
+            </h1>
+
+        </div>
+
+    `;
+
+}
+
+
+</script>
+
+
+</body>
+</html>
